@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Saffron Table digital menu</title>
+<meta name="claude:search" content="Demo digital menu for Saffron Table, a Pakistani restaurant. Browse and search dishes priced in rupees, or open the owner dashboard to edit the menu. White, dark green and saffron design. All changes reset on refresh.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f3d2e;--s:#e8a317;--ink:#1c2a24;--mute:#5d6b64;--line:#e3e8e5;--soft:#f4f7f5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0;padding:0}
+body{background:#fff;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;color:var(--g);line-height:1.2}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:10px;font:21px Marcellus,Georgia,serif;color:var(--g)}
+.mark{width:36px;height:42px;border-radius:20px 20px 7px 7px;background:var(--g);color:var(--s);display:grid;place-items:center}
+.demo{font-size:11px;font-weight:700;border:1px solid var(--s);border-radius:20px;padding:2px 9px;white-space:nowrap}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:30px;padding:8px 16px;font-weight:500}
+button.main{background:var(--g);border-color:var(--g);color:#fff}
+:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+.cover{position:relative;height:280px;border-radius:26px;overflow:hidden;background:var(--g) radial-gradient(circle at 50% 0,transparent 17px,rgba(232,163,23,.22) 18px 19px,transparent 20px) 0 0/44px 44px;display:flex;align-items:flex-end;padding:26px}
+.cover h1{color:#fff;font-size:clamp(34px,7vw,58px)}.cover p{color:#fff}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0}
+nav button{white-space:nowrap}nav button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.search{margin-top:22px;max-width:420px}
+h2{font-size:28px;margin:14px 0 18px}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.pic{aspect-ratio:4/3;width:100%;object-fit:cover;display:grid;place-items:center;text-align:center;padding:20px;background:var(--soft);color:var(--g);font:23px Marcellus,Georgia,serif}
+img.pic{padding:0;display:block}
+.body{padding:16px 18px 20px}.body h3{font-size:21px}.body p{color:var(--mute);font-size:15px;margin:4px 0 10px}
+.price{font-weight:700;color:var(--g);font-size:18px}
+.off .pic{opacity:.45}
+.tag{float:right;background:var(--s);color:#1c2a24;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+footer{padding:50px 0 100px;text-align:center}
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#1faa53;border:0;display:grid;place-items:center;box-shadow:0 6px 18px #0004}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:30px;white-space:nowrap;z-index:5}
+.panel{border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:20px}
+.panel h2{margin-top:0;font-size:23px}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.item .pic{width:76px;height:76px;flex:none;border-radius:14px;font-size:11px;padding:4px;aspect-ratio:1}
+.item button{padding:4px 12px;font-size:14px}
+.cols{display:grid;gap:20px;align-items:start}
+@media(min-width:860px){.cols{grid-template-columns:1.5fr 1fr}.cover{height:380px;padding:44px}}
+.qr{display:grid;grid-template-columns:repeat(21,1fr);width:190px;aspect-ratio:1;margin:0 auto 12px;position:relative}
+.qr i.on{background:var(--g)}
+.qr b{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;background:#fff;border:2px solid var(--s);border-radius:8px;padding:3px 12px}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="wrap">
+<header><div class="logo"><span class="mark">S</span>Saffron Table</div><div class="row" style="justify-content:flex-end"><span class="demo">Demo version</span><button id="switch"></button></div></header>
+
+<main id="menu">
+<div class="cover"><div><h1>Saffron Table</h1><p>Pakistani kitchen, charcoal grill and tandoor</p></div></div>
+<input class="search" id="q" type="search" placeholder="Search dishes" aria-label="Search dishes">
+<nav id="tabs" aria-label="Categories"></nav>
+<h2 id="heading"></h2><div class="grid" id="list"></div>
+<footer>Prices in Rs. Sample menu for presentation only.</footer>
+<button class="wa" id="wa" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M3 21l1.7-4.6A9 9 0 1 1 8 19.500z"/><path d="M8.5 8c0 4 3.500 7.500 7.500 7.500l1-2-2.500-1-1 1c-1.500-.6-2.400-1.500-3-3l1-1-1-2.500z"/></svg></button>
+</main>
+
+<main id="owner" hidden>
+<div id="lock" class="panel" style="max-width:380px;margin:50px auto"><h2>Owner dashboard</h2>
+<label>Password<input id="pw" type="password" autocomplete="off"></label><button class="main" id="login">Open dashboard</button>
+<p id="err" role="alert" style="margin-top:10px">Demo password: demo123</p></div>
+<div id="dash" hidden><h2>Manage your menu</h2><div class="cols">
+<section class="panel"><h2>Dishes</h2><div id="rows"></div></section>
+<div>
+<section class="panel" id="editor"><h2 id="etitle">Add dish</h2>
+<label>Name<input id="name"></label><label>Description<textarea id="desc" rows="2"></textarea></label>
+<label>Price (Rs.)<input id="price" type="number" min="1" inputmode="numeric"></label>
+<label>Category<select id="cat"></select></label>
+<label>Photo<input id="file" type="file" accept="image/*"></label><div id="preview" style="margin-bottom:12px"></div>
+<div class="row"><button class="main" id="save">Add dish</button><button id="cancel">Clear</button></div><p id="msg" role="status"></p></section>
+<section class="panel"><h2>Categories</h2><p id="cats" style="margin-bottom:12px"></p><div class="row" style="flex-wrap:nowrap"><input id="newcat" placeholder="New category" aria-label="New category"><button id="addcat">Create</button></div></section>
+<section class="panel" style="text-align:center"><h2>Table QR code</h2><div class="qr" id="qr"></div><p>Sample only. It does not scan.</p></section>
+</div></div></div>
+</main>
+</div>
+<div id="toast" role="status" hidden></div>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let cats=['Starters','BBQ','Main Course','Breads','Desserts','Drinks'];
+const raw=[
+['Chicken Samosas','Crisp pastry with spiced chicken and mint chutney.',350,'Vegetable Pakoras','Gram flour fritters of potato, onion and spinach.',300,'Dahi Bhallay','Lentil dumplings in sweet yogurt with tamarind.',400],
+['Chicken Tikka','Charcoal-grilled leg quarter in a red chilli marinade.',550,'Seekh Kebab','Four skewers of minced beef with green chilli and coriander.',850,'Malai Boti','Boneless chicken in cream, cheese and white pepper.',900],
+['Chicken Karahi','Half kilo, wok-cooked with tomato, ginger and black pepper.',1400,'Mutton Biryani','Saffron basmati layered with tender mutton. Served with raita.',950,'Daal Makhani','Black lentils slow-cooked with butter and cream.',650],
+['Tandoori Roti','Whole wheat bread baked in the clay oven.',40,'Butter Naan','Soft leavened bread brushed with butter.',100,'Garlic Naan','Naan topped with fresh garlic and coriander.',140],
+['Gulab Jamun','Warm milk dumplings in cardamom syrup.',300,'Kheer','Slow-cooked rice pudding with pistachio.',320,'Gajar Halwa','Carrot halwa with khoya and almonds.',450],
+['Sweet Lassi','Thick churned yogurt, lightly sweetened.',280,'Mint Margarita','Crushed mint, lemon and ice.',320,'Kashmiri Chai','Pink tea with milk and crushed nuts.',300]];
+/* To build photos in, set img to a data URL. */
+let dishes=[],id=1;
+raw.forEach((r,c)=>{for(let i=0;i<9;i+=3)dishes.push({id:id++,cat:cats[c],name:r[i],desc:r[i+1],price:r[i+2],img:'',off:r[i]==='Malai Boti'})});
+let tab=cats[0],edit=null,asking=null,photo='',unlocked=false,reading=0;
+const pic=d=>d.img?`<img class="pic" src="${d.img}" alt="${esc(d.name)}">`:`<div class="pic">${esc(d.name)}</div>`;
+const rs=n=>'Rs. '+Number(n).toLocaleString('en-PK');
+function menu(){
+ const q=$('q').value.trim().toLowerCase();
+ $('tabs').innerHTML=cats.map((c,i)=>`<button data-tab="${i}" aria-pressed="${!q&&c===tab}">${esc(c)}</button>`).join('');
+ const found=dishes.filter(d=>q?(d.name+' '+d.desc).toLowerCase().includes(q):d.cat===tab);
+ $('heading').textContent=q?'Search results':tab;
+ $('list').innerHTML=found.map(d=>`<article class="card ${d.off?'off':''}">${pic(d)}<div class="body">${d.off?'<span class="tag">Unavailable</span>':''}<h3>${esc(d.name)}</h3><p>${esc(d.desc)}</p><span class="price">${rs(d.price)}</span></div></article>`).join('')||`<p>${q?'No dishes match. Try another word.':'No dishes in this category yet.'}</p>`;
+}
+function dash(){
+ $('rows').innerHTML=cats.map(c=>dishes.filter(d=>d.cat===c).map(d=>`<div class="item">${pic(d)}<div><h3>${esc(d.name)}</h3><p>${rs(d.price)} in ${esc(c)}${d.off?', unavailable':''}</p><div class="row">${asking===d.id?`<button class="main" data-yes="${d.id}">Confirm delete</button><button data-no>Keep dish</button>`:`<button data-edit="${d.id}">Edit</button><button data-off="${d.id}">${d.off?'Mark available':'Mark unavailable'}</button><button data-del="${d.id}">Delete</button>`}</div></div></div>`).join('')).join('')||'<p>No dishes. Add one with the form.</p>';
+ const sel=$('cat').value;
+ $('cat').innerHTML=cats.map(c=>`<option>${esc(c)}</option>`).join('');if(cats.includes(sel))$('cat').value=sel;
+ $('cats').textContent=cats.join(', ');
+}
+function preview(){$('preview').innerHTML=photo?`<img class="pic" style="border-radius:14px" src="${photo}" alt="Photo preview">`:''}
+function reset(){edit=null;photo='';reading++;['name','desc','price','file'].forEach(i=>$(i).value='');preview();$('etitle').textContent=$('save').textContent='Add dish'}
+function route(){
+ const o=location.hash==='#owner';
+ $('owner').hidden=!o;$('menu').hidden=o;$('switch').textContent=o?'View menu':'Owner';
+ $('lock').hidden=unlocked;$('dash').hidden=!unlocked;o?dash():menu();scrollTo(0,0);
+}
+$('switch').onclick=()=>location.hash=location.hash==='#owner'?'menu':'owner';
+addEventListener('hashchange',route);
+$('q').oninput=menu;
+let t;$('wa').onclick=()=>{$('toast').textContent='This is a demo';$('toast').hidden=false;clearTimeout(t);t=setTimeout(()=>$('toast').hidden=true,2200)};
+function login(){if($('pw').value==='demo123'){unlocked=true;route()}else $('err').textContent='Wrong password. Use demo123.'}
+$('login').onclick=login;$('pw').onkeydown=e=>{if(e.key==='Enter')login()};
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const n=++reading,r=new FileReader();r.onload=()=>{if(n===reading){photo=r.result;preview()}};r.readAsDataURL(f)};
+$('cancel').onclick=()=>{reset();$('msg').textContent=''};
+$('save').onclick=()=>{
+ const name=$('name').value.trim(),price=Number($('price').value);
+ if(!name||!(price>0)){$('msg').textContent='Enter a name and a price above zero.';return}
+ const d={name,price,desc:$('desc').value.trim(),cat:$('cat').value,img:photo};
+ if(edit)Object.assign(dishes.find(x=>x.id===edit),d);else dishes.push({id:id++,off:false,...d});
+ $('msg').textContent=edit?'Changes saved.':'Dish added.';reset();dash();
+};
+$('addcat').onclick=()=>{const c=$('newcat').value.trim();if(!c||cats.some(x=>x.toLowerCase()===c.toLowerCase()))return;cats.push(c);$('newcat').value='';dash();$('cat').value=c};
+document.onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+ if(s.tab){tab=cats[s.tab];$('q').value='';menu()}
+ if(s.off){const d=dishes.find(x=>x.id==s.off);d.off=!d.off;dash()}
+ if(s.del){asking=+s.del;dash()}
+ if('no' in s){asking=null;dash()}
+ if(s.yes){dishes=dishes.filter(x=>x.id!=s.yes);if(edit==s.yes)reset();asking=null;dash()}
+ if(s.edit){const d=dishes.find(x=>x.id==s.edit);reset();edit=d.id;photo=d.img;['name','desc','price','cat'].forEach(i=>$(i).value=d[i]);preview();$('etitle').textContent='Edit dish';$('save').textContent='Save changes';$('msg').textContent='';$('editor').scrollIntoView()}
+};
+$('qr').innerHTML=Array.from({length:441},(_,i)=>{const x=i%21,y=i/21|0;let on=(x*7+y*13+x*y)%5<2;for(const[a,b]of[[0,0],[14,0],[0,14]]){const u=x-a,v=y-b;if(u>=-1&&u<8&&v>=-1&&v<8){const r=Math.max(Math.abs(u-3),Math.abs(v-3));on=r<4&&r!==2}}return`<i class="${on?'on':''}"></i>`}).join('')+'<b>Demo</b>';
+route();
+</script></body></html>
